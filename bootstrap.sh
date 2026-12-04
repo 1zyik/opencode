@@ -21,8 +21,13 @@ if [ -L "$CFG" ]; then ln -sfn "$R" "$CFG"
 elif [ -e "$CFG" ]; then mv "$CFG" "$CFG.pre-repo.$(date +%s)"; ln -s "$R" "$CFG"; echo "  existing config moved aside"
 else mkdir -p "$(dirname "$CFG")"; ln -s "$R" "$CFG"; fi
 ln -sfn "$R/vendor/understand-anything/understand-anything-plugin" "$HOME/.understand-anything-plugin"
-# Codex reads ~/.agents/skills; share the Context7 skill with it
-mkdir -p "$HOME/.agents/skills" && ln -sfn "$R/skills/context7-mcp" "$HOME/.agents/skills/context7-mcp"
+
+echo "→ project configs (projects/<dir>/opencode.jsonc -> ~/repos/<dir>/opencode.jsonc)"
+for p in "$R"/projects/*/; do
+  d="$HOME/repos/$(basename "$p")"
+  if [ -d "$d" ]; then ln -sfn "$p/opencode.jsonc" "$d/opencode.jsonc"; echo "  $d"
+  else echo "  skip $d (folder missing)"; fi
+done
 
 # Superpowers plugin path in opencode.jsonc is absolute (OpenCode doesn't expand ~)
 sed -i "s|\"/[^\"]*/vendor/superpowers\"|\"$R/vendor/superpowers\"|" "$R/opencode.jsonc"
@@ -38,8 +43,9 @@ broken=$(find "$R/skills" "$R/commands" -xtype l)
 cat <<'EOF'
 
 Not in this repo, restore by hand:
-  ~/.secrets/                 github-1zyik, github-sid, exa-api-key, sid-mongo-prod (chmod 600)
+  ~/.secrets/                 composio-key, sid-grafana-token, sid-mongo-prod (chmod 600)
   ~/.bashrc.d/                archify, superpowers, chrome-path (CHROME_PATH must match this machine)
   service.json                created by OpenCode on first run
-  MCP OAuth sign-ins          firecrawl, prembly: /mcps in the TUI
+  MCP OAuth sign-ins          prembly (from inside ~/repos/00-SourceID): /mcps in the TUI
+  GitHub                      gh auth login (no GitHub MCP; use the gh CLI)
 EOF

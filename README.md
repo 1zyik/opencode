@@ -4,7 +4,8 @@ Global OpenCode config. `~/.config/opencode` is a symlink to this repo.
 
 | Path | What |
 |---|---|
-| `opencode.jsonc` | MCP servers and plugins. Secrets come from `{file:~/.secrets/...}`, never inline. |
+| `opencode.jsonc` | Global plugins and MCP servers (composio, sequential-thinking). Secrets come from `{file:~/.secrets/...}`, never inline. |
+| `projects/<dir>/opencode.jsonc` | Per-project config, linked to `~/repos/<dir>/opencode.jsonc` by `bootstrap.sh`. `00-SourceID` adds sid-grafana, sid-mongodb-prod and prembly. |
 | `cli.json` | TUI settings |
 | `agent/` | Custom agents |
 | `skills/` | Own skills (`create-docker-file`) plus relative links into `vendor/` |

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  // Project config for ~/repos/00-SourceID (symlinked there by bootstrap.sh).
+  // Loads only when OpenCode starts in that folder or below it, merged over the global config.
+  "mcp": {
+    "servers": {
+      // Grafana (uvx from `pipx install uv`; token in ~/.secrets/)
+      "sid-grafana": {
+        "type": "local",
+        "command": ["uvx", "mcp-grafana"],
+        "environment": {
+          "GRAFANA_URL": "https://grafana.tailfaed50.ts.net",
+          "GRAFANA_SERVICE_ACCOUNT_TOKEN": "{file:~/.secrets/sid-grafana-token}",
+        },
+      },
+      // MongoDB Prod (read-only)
+      "sid-mongodb-prod": {
+        "type": "local",
+        "command": ["/home/izyik/.nvm/versions/node/v26.7.0/bin/mongodb-mcp-server", "--readOnly"],
+        "environment": {
+          "MDB_MCP_CONNECTION_STRING": "{file:~/.secrets/sid-mongo-prod}",
+        },
+      },
+      // Prembly MCP (OAuth sign-in on first connect)
+      "prembly": {
+        "type": "remote",
+        "url": "https://mcp.prembly.com/mcp",
+      },
+    },
+  },
+}
