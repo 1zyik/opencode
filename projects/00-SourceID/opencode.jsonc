@@ -21,11 +21,6 @@
           "MDB_MCP_CONNECTION_STRING": "{file:~/.secrets/sid-mongo-prod}",
         },
       },
-      // Prembly MCP (OAuth sign-in on first connect)
-      "prembly": {
-        "type": "remote",
-        "url": "https://mcp.prembly.com/mcp",
-      },
     },
   },
 }

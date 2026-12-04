@@ -46,6 +46,5 @@ Not in this repo, restore by hand:
   ~/.secrets/                 composio-key, sid-grafana-token, sid-mongo-prod (chmod 600)
   ~/.bashrc.d/                archify, superpowers, chrome-path (CHROME_PATH must match this machine)
   service.json                created by OpenCode on first run
-  MCP OAuth sign-ins          prembly (from inside ~/repos/00-SourceID): /mcps in the TUI
   GitHub                      gh auth login (no GitHub MCP; use the gh CLI)
 EOF

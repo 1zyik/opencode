@@ -5,7 +5,7 @@ Global OpenCode config. `~/.config/opencode` is a symlink to this repo.
 | Path | What |
 |---|---|
 | `opencode.jsonc` | Global plugins and MCP servers (composio, sequential-thinking). Secrets come from `{file:~/.secrets/...}`, never inline. |
-| `projects/<dir>/opencode.jsonc` | Per-project config, linked to `~/repos/<dir>/opencode.jsonc` by `bootstrap.sh`. `00-SourceID` adds sid-grafana, sid-mongodb-prod and prembly. |
+| `projects/<dir>/opencode.jsonc` | Per-project config, linked to `~/repos/<dir>/opencode.jsonc` by `bootstrap.sh`. `00-SourceID` adds sid-grafana and sid-mongodb-prod. |
 | `cli.json` | TUI settings |
 | `agent/` | Custom agents |
 | `skills/` | Own skills (`create-docker-file`) plus relative links into `vendor/` |
@@ -19,7 +19,7 @@ git clone --recursive git@github.com-1zyik:1zyik/opencode.git ~/repos/03-1zyik/o
 ~/repos/03-1zyik/opencode/bootstrap.sh
 ```
 
-The script prints what it can't restore (secrets, shell env, OAuth sign-ins).
+The script prints what it can't restore (secrets, shell env, gh login).
 
 ## Update third-party skills
 
